@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Library Management System{% endblock %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+<p>Welcome to the Library Management System.</p>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Total Titles</h3>
+        <p>{{ total_titles }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Copies</h3>
+        <p>{{ total_copies }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Issued Books</h3>
+        <p>{{ issued_books }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Available Books</h3>
+        <p>{{ available_books }}</p>
+    </div>
+
+</div>
+
+<h2>Recently Added Books</h2>
+
+{% if recent_books %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Category</th>
+            <th>Quantity</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for book in recent_books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No books have been added yet.</p>
+{% endif %}
+
+<a class="btn" href="{{ url_for('add_book') }}">Add New Book</a>
+
+{% endblock %}
